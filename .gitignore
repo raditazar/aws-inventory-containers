@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets (PENTING: mencegah kebocoran kredensial AWS)
+.env
+*.pem
+*.ppk
+.aws/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
