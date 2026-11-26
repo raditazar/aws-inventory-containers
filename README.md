@@ -54,4 +54,4 @@ aws-inventory-containers/
 - [x] Inisialisasi repositori dan penguncian scope (Track B - Inventory)
 - [x] Diagram arsitektur & Design Brief
 - [x] Starter code `inventory-api`, `Dockerfile`, & Deployment Plan
-- [ ] Provisioning AWS (ECR + EC2), push image, dan bukti konektivitas
+- [x] Provisioning AWS (ECR + EC2), push image, dan bukti konektivitas
