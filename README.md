@@ -46,3 +46,9 @@ aws-inventory-containers/
 │   └── stock-audit-service/     # Placeholder layanan audit (Planned)
 ├── .gitignore
 └── README.md
+
+## 6. Status Progres
+- [x] Inisialisasi repositori dan penguncian scope (Track B - Inventory)
+- [x] Diagram arsitektur & Design Brief
+- [ ] Starter code inventory-api, Dockerfile, & Deployment Plan
+- [ ] Provisioning AWS (ECR + EC2), push image, dan bukti konektivitas
