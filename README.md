@@ -1,8 +1,11 @@
-# Serverless/Containerized Inventory Service — AWS Track B (Containers)
+# Serverless/Containerized Inventory Service
 
 **Nama:** Raditya Azhar Ananta 
+
 **NIM:** 24/539913/TK/59881
+
 **Mata Kuliah:** Cloud Computing - Week 12
+
 **Track:** Track B - Containers (Amazon EC2 + Docker + Amazon ECR)  
 **Use Case:** Inventory Management System  
 
@@ -50,5 +53,5 @@ aws-inventory-containers/
 ## 6. Status Progres
 - [x] Inisialisasi repositori dan penguncian scope (Track B - Inventory)
 - [x] Diagram arsitektur & Design Brief
-- [ ] Starter code inventory-api, Dockerfile, & Deployment Plan
+- [x] Starter code `inventory-api`, `Dockerfile`, & Deployment Plan
 - [ ] Provisioning AWS (ECR + EC2), push image, dan bukti konektivitas
