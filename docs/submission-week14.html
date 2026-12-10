@@ -134,16 +134,18 @@
 
   <div class="page-break"></div>
   <h2>7. Bukti Pengujian</h2>
-  <div class="figure"><img src="evidence/06-health-both.png" alt="F1: health check kedua service, database connected" /><div class="caption">Gambar 2. F1: health check kedua service, database connected</div></div>
+  <div class="figure"><img src="evidence/06-compose-health.png" alt="F1: docker compose ps dan health check kedua service, database connected" /><div class="caption">Gambar 2. F1: docker compose ps dan health check kedua service, database connected</div></div>
   <div class="figure"><img src="evidence/07-swagger-ui.png" alt="F9: Swagger UI inventory-api" /><div class="caption">Gambar 3. F9: Swagger UI inventory-api</div></div>
   <div class="figure"><img src="evidence/08-compose-recreate.png" alt="P2: container dihapus dan dibuat ulang dari image ECR" /><div class="caption">Gambar 4. P2: container dihapus dan dibuat ulang dari image ECR</div></div>
   <div class="figure"><img src="evidence/09-after-reboot.png" alt="P4 dan R4: container naik otomatis setelah EC2 reboot" /><div class="caption">Gambar 5. P4 dan R4: container naik otomatis setelah EC2 reboot</div></div>
   <div class="figure"><img src="evidence/10-rds-connectivity.png" alt="S3: RDS di private subnet, Publicly accessible No" /><div class="caption">Gambar 6. S3: RDS di private subnet, Publicly accessible No</div></div>
   <div class="figure"><img src="evidence/11-rds-port-blocked.png" alt="S4: port 3306 tidak terjangkau dari internet" /><div class="caption">Gambar 7. S4: port 3306 tidak terjangkau dari internet</div></div>
-  <div class="figure"><img src="evidence/12-security-groups.png" alt="S5: aturan Security Group EC2 dan RDS" /><div class="caption">Gambar 8. S5: aturan Security Group EC2 dan RDS</div></div>
+  <div class="figure"><img src="evidence/12a-sg-rds.png" alt="S5: inbound SG RDS" /><div class="caption">Gambar 8a. S5: SG RDS, port 3306 hanya dari SG EC2</div></div>
+  <div class="figure"><img src="evidence/12b-sg-ec2.png" alt="S5: inbound SG EC2" /><div class="caption">Gambar 8b. S5: SG EC2, port 8000 dan 8001 hanya My IP</div></div>
   <div class="figure"><img src="evidence/13-nonroot-secret-scan.png" alt="S6 sampai S8: container non-root, scan kredensial, izin .env" /><div class="caption">Gambar 9. S6 sampai S8: container non-root, scan kredensial, izin .env</div></div>
   <div class="figure"><img src="evidence/14-container-kill-recovery.png" alt="R1: container di-kill lalu pulih otomatis" /><div class="caption">Gambar 10. R1: container di-kill lalu pulih otomatis</div></div>
   <div class="figure"><img src="evidence/15-db-outage-recovery.png" alt="R2 dan R3: DB terputus 503 lalu pulih 200" /><div class="caption">Gambar 11. R2 dan R3: DB terputus 503 lalu pulih 200</div></div>
   <div class="figure"><img src="evidence/16-cleanup.png" alt="C1: resource AWS sudah dihapus" /><div class="caption">Gambar 12. C1: resource AWS sudah dihapus</div></div>
+  <div class="figure"><img src="evidence/17-ecr-images.png" alt="ECR images" /><div class="caption">Gambar 13. Image v2 dan latest di Amazon ECR</div></div>
 </body>
 </html>

@@ -19,7 +19,7 @@ Hasil: `8 passed` (CRUD, 409 duplikat, 422 validasi, 404, audit CREATE/UPDATE/DE
 
 | No | Skenario | Ekspektasi | Hasil | Bukti |
 | :-- | :-- | :-- | :-- | :-- |
-| F1 | `GET /health` kedua service | 200, `database: connected` | | `06-health-both.png`, log functional |
+| F1 | `GET /health` kedua service | 200, `database: connected` | | `06-compose-health.png`, log functional |
 | F2 | `GET /items` | 200, berisi `INV-001` | | log functional |
 | F3 | `POST /items` INV-002 | 201 | | log functional |
 | F4 | `GET /items/INV-002` | 200 | | log functional |
@@ -51,7 +51,7 @@ Catatan: Public IP EC2 tidak berubah saat reboot (hanya berubah saat stop/start)
 | S2 | SQL injection pada path | Termasuk di mode security (`' OR 1=1--`) | 404, tidak bocor data (ORM parameterized) | | log security |
 | S3 | RDS tidak publik | Console RDS > Connectivity | `Publicly accessible: No`, subnet private | | `10-rds-connectivity.png` |
 | S4 | Port DB tertutup dari internet | Laptop: `Test-NetConnection <RDS_ENDPOINT> -Port 3306` | `TcpTestSucceeded : False` | | `11-rds-port-blocked.png` |
-| S5 | SG least privilege | Console SG RDS dan SG EC2 | 3306 hanya dari SG EC2, 8000/8001 hanya My IP | | `12-security-groups.png` |
+| S5 | SG least privilege | Console SG RDS dan SG EC2 | 3306 hanya dari SG EC2, 8000/8001 hanya My IP | | `12a-sg-rds.png`, `12b-sg-ec2.png` |
 | S6 | Container non-root | Cloud9: `docker exec inventory-api id` | `uid=10001(appuser)` | | `13-nonroot-secret-scan.png` |
 | S7 | Tidak ada kredensial di repo | Laptop: `git grep -niE "password=\|secret\|aws_access_key\|AKIA"` | Hanya placeholder di `.env.example` dan dokumen | | `13-nonroot-secret-scan.png` |
 | S8 | `.env` terlindungi | Cloud9: `ls -l deploy/.env` dan `git check-ignore deploy/.env` | `-rw-------`, ter-ignore | | `13-nonroot-secret-scan.png` |
@@ -74,3 +74,10 @@ Catatan R1: `docker kill` mengirim SIGKILL yang dianggap kegagalan, sehingga res
 | No | Resource | Bukti |
 | :-- | :-- | :-- |
 | C1 | RDS, ECR, EC2/Cloud9, SG RDS terhapus | `16-cleanup.png` |
+
+## 7. Bukti Deployment
+
+| No | Bukti | File |
+| :-- | :-- | :-- |
+| D1 | Kedua container `Up (healthy)` dan health check `database: connected` | `06-compose-health.png` |
+| D2 | Repository ECR berisi image `v2` dan `latest` kedua service | `17-ecr-images.png` |
