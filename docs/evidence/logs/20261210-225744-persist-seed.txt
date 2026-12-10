@@ -1,0 +1,10 @@
+﻿# Evidence run mode=persist-seed target=34.235.122.90 at 2026-12-10 22:57:44 +07:00
+
+[PASS] POST http://34.235.122.90:8000/items  -> 201 (expected 201)
+  request : {"unit_price":450000,"quantity":7,"category":"Networking","item_id":"INV-100","name":"Persistence Test Router"}
+  response: {"item_id":"INV-100","name":"Persistence Test Router","category":"Networking","quantity":7,"unit_price":450000.0,"updated_at":"2026-12-10T15:57:46Z"}
+
+[PASS] GET http://34.235.122.90:8000/items/INV-100  -> 200 (expected 200)
+  response: {"item_id":"INV-100","name":"Persistence Test Router","category":"Networking","quantity":7,"unit_price":450000.0,"updated_at":"2026-12-10T15:57:46Z"}
+
+Log saved to D:\Source Code\aws-inventory-containers\docs\evidence\logs\20261210-225744-persist-seed.txt

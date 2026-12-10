@@ -60,14 +60,14 @@ Catatan: Public IP EC2 tidak berubah saat reboot (hanya berubah saat stop/start)
 
 | No | Skenario Kegagalan | Cara | Ekspektasi Recovery | Hasil | Bukti |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| R1 | Proses container crash | Cloud9: `docker kill inventory-api` lalu `sleep 5; docker ps` | Docker menyalakan ulang otomatis (`restart: unless-stopped`), `/health` 200 lagi | | `14-container-kill-recovery.png` |
+| R1 | Proses container crash | Cloud9: `sudo kill -9 $(docker inspect -f '{{.State.Pid}}' inventory-api)` lalu `docker ps` dan `RestartCount` | Docker menyalakan ulang otomatis (`restart: unless-stopped`), `/health` 200 lagi | | `14-container-kill-recovery.png` |
 | R2 | Jaringan ke database putus | Cloud9: `sudo iptables -I DOCKER-USER -p tcp --dport 3306 -j REJECT --reject-with tcp-reset`. Laptop: `run-evidence.ps1 -Mode health` dan buka `/items` | API **tidak crash**, `/health` balas 503 `database: unreachable`, `/items` balas 503 | | `15-db-outage-recovery.png`, log health |
 | R3 | Pemulihan koneksi DB | Cloud9: `sudo iptables -D DOCKER-USER -p tcp --dport 3306 -j REJECT --reject-with tcp-reset`, lalu `-Mode health` lagi | Kembali 200 tanpa restart container (`pool_pre_ping`) | | `15-db-outage-recovery.png`, log health kedua |
 | R4 | Host reboot | Sama dengan P4 | Container naik otomatis, data utuh | | `09-after-reboot.png` |
 
 Catatan R2: pemutusan dilakukan dengan firewall host (rantai `DOCKER-USER`) karena Security Group bersifat stateful. Menghapus rule SG tidak memutus koneksi yang sudah terbuka di connection pool, sehingga hasil uji tidak konsisten.
 
-Catatan R1: `docker kill` mengirim SIGKILL yang dianggap kegagalan, sehingga restart policy aktif. `docker stop` tidak memicu restart karena dianggap dihentikan manual.
+Catatan R1: crash disimulasikan dengan membunuh proses aplikasi langsung dari host. `docker kill` dan `docker stop` tidak dipakai karena Docker mencatat keduanya sebagai penghentian manual oleh user, sehingga restart policy `unless-stopped` memang tidak menyalakan ulang container (sudah dicoba dan terbukti).
 
 ## 6. Bukti Cleanup
 

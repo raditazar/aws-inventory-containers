@@ -1,0 +1,38 @@
+﻿# Evidence run mode=functional target=34.235.122.90 at 2026-12-10 22:55:11 +07:00
+
+[PASS] GET http://34.235.122.90:8000/health  -> 200 (expected 200)
+  response: {"status":"ok","service":"inventory-api","database":"connected","timestamp":"2026-12-10T15:55:12Z","items_count":1}
+
+[PASS] GET http://34.235.122.90:8001/health  -> 200 (expected 200)
+  response: {"status":"ok","service":"stock-audit-service","database":"connected","timestamp":"2026-12-10T15:55:13Z"}
+
+[PASS] GET http://34.235.122.90:8000/items  -> 200 (expected 200)
+  response: [{"item_id":"INV-001","name":"HDMI Cable 2m","category":"Accessories","quantity":25,"unit_price":75000.0,"updated_at":"2026-12-10T15:43:18Z"}]
+
+[PASS] POST http://34.235.122.90:8000/items  -> 201 (expected 201)
+  request : {"unit_price":185000,"quantity":15,"category":"Accessories","item_id":"INV-002","name":"USB-C Hub 7-in-1"}
+  response: {"item_id":"INV-002","name":"USB-C Hub 7-in-1","category":"Accessories","quantity":15,"unit_price":185000.0,"updated_at":"2026-12-10T15:55:14Z"}
+
+[PASS] GET http://34.235.122.90:8000/items/INV-002  -> 200 (expected 200)
+  response: {"item_id":"INV-002","name":"USB-C Hub 7-in-1","category":"Accessories","quantity":15,"unit_price":185000.0,"updated_at":"2026-12-10T15:55:14Z"}
+
+[PASS] PUT http://34.235.122.90:8000/items/INV-002  -> 200 (expected 200)
+  request : {"unit_price":179000,"category":"Accessories","name":"USB-C Hub 7-in-1","quantity":4}
+  response: {"item_id":"INV-002","name":"USB-C Hub 7-in-1","category":"Accessories","quantity":4,"unit_price":179000.0,"updated_at":"2026-12-10T15:55:16Z"}
+
+[PASS] GET http://34.235.122.90:8001/audit?item_id=INV-002  -> 200 (expected 200)
+  response: [{"id":3,"item_id":"INV-002","action":"UPDATE","previous_qty":15,"new_qty":4,"changed_at":"2026-12-10T15:55:16Z"},{"id":2,"item_id":"INV-002","action":"CREATE","previous_qty":null,"new_qty":15,"changed_at":"2026-12-10T15:55:14Z"}]
+
+[PASS] GET http://34.235.122.90:8001/alerts/low-stock?threshold=10  -> 200 (expected 200)
+  response: [{"item_id":"INV-002","name":"USB-C Hub 7-in-1","category":"Accessories","quantity":4,"threshold":10}]
+
+[PASS] DELETE http://34.235.122.90:8000/items/INV-002  -> 200 (expected 200)
+  response: {"message":"Item 'INV-002' deleted successfully."}
+
+[PASS] GET http://34.235.122.90:8000/items/INV-002  -> 404 (expected 404)
+  response: {"detail":"Item 'INV-002' not found."}
+
+[PASS] GET http://34.235.122.90:8001/audit?item_id=INV-002&limit=1  -> 200 (expected 200)
+  response: [{"id":4,"item_id":"INV-002","action":"DELETE","previous_qty":4,"new_qty":null,"changed_at":"2026-12-10T15:55:18Z"}]
+
+Log saved to D:\Source Code\aws-inventory-containers\docs\evidence\logs\20261210-225511-functional.txt

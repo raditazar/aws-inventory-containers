@@ -1,0 +1,21 @@
+﻿# Evidence run mode=security target=34.235.122.90 at 2026-12-10 22:57:29 +07:00
+
+[PASS] POST http://34.235.122.90:8000/items  -> 422 (expected 422)
+  request : {"unit_price":1000,"quantity":-5,"category":"X","item_id":"INV-BAD","name":"Bad"}
+  response: {"detail":[{"type":"greater_than_equal","loc":["body","quantity"],"msg":"Input should be greater than or equal to 0","input":-5,"ctx":{"ge":0}}]}
+
+[PASS] POST http://34.235.122.90:8000/items  -> 422 (expected 422)
+  request : {"item_id":"INV-BAD2"}
+  response: {"detail":[{"type":"missing","loc":["body","name"],"msg":"Field required","input":{"item_id":"INV-BAD2"}},{"type":"missing","loc":["body","category"],"msg":"Field required","input":{"item_id":"INV-BAD2"}},{"type":"missing","loc":["body","quantity"],"msg":"Field required","input":{"item_id":"INV-BAD2"}},{"type":"missing","loc":["body","unit_price"],"msg":"Field required","input":{"item_id":"INV-BAD2"}}]}
+
+[PASS] POST http://34.235.122.90:8000/items  -> 409 (expected 409)
+  request : {"unit_price":1,"quantity":1,"category":"X","item_id":"INV-001","name":"Dup"}
+  response: {"detail":"Item 'INV-001' already exists."}
+
+[PASS] GET http://34.235.122.90:8001/audit?limit=99999  -> 422 (expected 422)
+  response: {"detail":[{"type":"less_than_equal","loc":["query","limit"],"msg":"Input should be less than or equal to 500","input":"99999","ctx":{"le":500}}]}
+
+[PASS] GET http://34.235.122.90:8000/items/'%20OR%201=1--  -> 404 (expected 404)
+  response: {"detail":"Item '' OR 1=1--' not found."}
+
+Log saved to D:\Source Code\aws-inventory-containers\docs\evidence\logs\20261210-225729-security.txt

@@ -39,7 +39,7 @@ Lalu buka Swagger `/docs` sebentar dan jalankan `-Mode security` untuk menunjukk
 
 ## 3:30 sampai 4:20 Persistensi dan Recovery
 **Layar:** Cloud9 dan PowerShell berdampingan.
-1. `docker kill inventory-api` lalu `docker ps`: container hidup lagi otomatis karena restart policy.
+1. `sudo kill -9` pada PID proses `inventory-api` (simulasi crash), lalu `docker ps`: container hidup lagi otomatis karena restart policy dan `RestartCount` bertambah.
 2. `docker compose down && docker compose up -d`, lalu `-Mode persist-check`: INV-100 masih ada karena data di RDS, bukan di container.
 3. Putus jaringan DB dengan `iptables`, `-Mode health` menunjukkan 503 tanpa crash, pulihkan rule, health kembali 200.
 
