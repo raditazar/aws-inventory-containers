@@ -1,0 +1,28 @@
+services:
+  inventory-api:
+    image: ${ECR_REGISTRY}/inventory-api:${IMAGE_TAG:-latest}
+    container_name: inventory-api
+    env_file: .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  stock-audit-service:
+    image: ${ECR_REGISTRY}/stock-audit-service:${IMAGE_TAG:-latest}
+    container_name: stock-audit-service
+    env_file: .env
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    depends_on:
+      - inventory-api
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
