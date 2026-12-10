@@ -73,7 +73,6 @@ aws-inventory-containers/
 └── docs/
     ├── architecture.md         # Diagram as-built dan alur
     ├── testing.md              # Hasil uji fungsional, persistensi, keamanan, recovery
-    ├── video-script.md         # Naskah demo
     └── evidence/               # Screenshot dan log bukti
 ```
 

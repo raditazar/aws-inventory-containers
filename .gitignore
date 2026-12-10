@@ -18,3 +18,8 @@ Thumbs.db
 .vscode/
 # Local SQLite
 *.db
+
+# Dokumen pribadi (template PDF, naskah video)
+docs/submission*.html
+docs/video-script.md
+docs/*.pdf
