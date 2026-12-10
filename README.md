@@ -6,7 +6,7 @@
 **Track:** Track B, Containers (Amazon EC2 + Docker + Amazon ECR + Amazon RDS)
 **Region:** `us-east-1` (AWS Academy Learner Lab)
 
-**Video demo:** `<LINK_VIDEO>`
+**Video demo:** https://drive.google.com/drive/folders/1UAwqgHWotKmlIeIwoK-i-KUYOmaElSqx?usp=sharing
 **Repository:** https://github.com/raditazar/aws-inventory-containers
 
 ---
