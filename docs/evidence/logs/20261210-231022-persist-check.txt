@@ -1,0 +1,12 @@
+﻿# Evidence run mode=persist-check target=34.235.122.90 at 2026-12-10 23:10:22 +07:00
+
+[PASS] GET http://34.235.122.90:8000/health  -> 200 (expected 200)
+  response: {"status":"ok","service":"inventory-api","database":"connected","timestamp":"2026-12-10T16:10:23Z","items_count":2}
+
+[PASS] GET http://34.235.122.90:8000/items/INV-100  -> 200 (expected 200)
+  response: {"item_id":"INV-100","name":"Persistence Test Router","category":"Networking","quantity":7,"unit_price":450000.0,"updated_at":"2026-12-10T15:57:46Z"}
+
+[PASS] GET http://34.235.122.90:8001/audit?item_id=INV-100  -> 200 (expected 200)
+  response: [{"id":5,"item_id":"INV-100","action":"CREATE","previous_qty":null,"new_qty":7,"changed_at":"2026-12-10T15:57:46Z"}]
+
+Log saved to D:\Source Code\aws-inventory-containers\docs\evidence\logs\20261210-231022-persist-check.txt
