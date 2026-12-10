@@ -1,0 +1,9 @@
+﻿# Evidence run mode=health target=34.235.122.90 at 2026-12-10 23:05:25 +07:00
+
+[PASS] GET http://34.235.122.90:8000/health  -> 200 (expected 200)
+  response: {"status":"ok","service":"inventory-api","database":"connected","timestamp":"2026-12-10T16:05:26Z","items_count":2}
+
+[PASS] GET http://34.235.122.90:8001/health  -> 200 (expected 200)
+  response: {"status":"ok","service":"stock-audit-service","database":"connected","timestamp":"2026-12-10T16:05:27Z"}
+
+Log saved to D:\Source Code\aws-inventory-containers\docs\evidence\logs\20261210-230525-health.txt
