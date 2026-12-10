@@ -73,7 +73,9 @@ Catatan R1: crash disimulasikan dengan membunuh proses aplikasi langsung dari ho
 
 | No | Resource | Bukti |
 | :-- | :-- | :-- |
-| C1 | RDS, ECR, EC2/Cloud9, SG RDS terhapus | `16-cleanup.png` |
+| C1 | RDS `inventory-db` Deleting, repository ECR kosong, `rds-inventory-sg` terhapus, environment Cloud9 (EC2) terhapus | `16-cleanup.png` |
+
+Resource bawaan Learner Lab yang tidak dibuat dalam proyek ini (`supplierdb`, `MonolithicAppServer`, `DBSecurityGroup`, DB subnet group bawaan) tidak dihapus.
 
 ## 7. Bukti Deployment
 
