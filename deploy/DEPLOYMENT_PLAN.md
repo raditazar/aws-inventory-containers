@@ -16,16 +16,16 @@ Semua perintah bash dijalankan di terminal **Cloud9** (`InventoryHostEC2`). Peri
 | Security Group EC2 | `sg-0a98606f67348e971` | Inbound 8000 dan 8001 dari IP penguji |
 | Security Group RDS | `rds-inventory-sg` | Inbound 3306 **hanya** dari SG EC2 |
 | RDS | `inventory-db` (MySQL 8.0, `db.t3.micro`) | Private subnet, Public access = No |
-| DB Subnet Group | `inventory-db-subnets` | `PrivateSubnet1` + `PrivateSubnet2` |
+| DB Subnet Group | bawaan Learner Lab (`...-dbsubnetgroup-...`) | Private Subnet 1 + Private Subnet 2, tidak dihapus saat cleanup |
 | ECR | `inventory-api`, `stock-audit-service` | Private repository |
 
 ## 1. Provision RDS (AWS Console)
 
 1. **EC2 > Security Groups > Create security group**: nama `rds-inventory-sg`, VPC `LabVPC`. Inbound: `MySQL/Aurora` port 3306, source = `sg-0a98606f67348e971`. Outbound default.
-2. **RDS > Subnet groups > Create DB subnet group**: nama `inventory-db-subnets`, VPC `LabVPC`, pilih 2 AZ lalu dua private subnet.
+2. **DB subnet group**: pakai grup bawaan Learner Lab yang sudah berisi Private Subnet 1 dan Private Subnet 2 (cek di RDS > Subnet groups). Kalau isinya bukan private subnet, buat grup baru dari dua private subnet LabVPC.
 3. **RDS > Create database**: Standard create, MySQL 8.0, template Free tier (atau Dev/Test), identifier `inventory-db`, master username `admin`, password diketik sendiri (huruf dan angka saja supaya tidak perlu URL-encode).
 4. Instance `db.t3.micro`, storage 20 GB gp2, storage autoscaling off, Single-AZ.
-5. Connectivity: VPC `LabVPC`, subnet group `inventory-db-subnets`, Public access **No**, VPC security group `rds-inventory-sg` (lepas `default`).
+5. Connectivity: VPC `LabVPC`, subnet group bawaan lab (private), Public access **No**, VPC security group `rds-inventory-sg` (lepas `default`).
 6. Additional configuration: Initial database name `inventory`, backup retention 1 hari, Enhanced Monitoring **off**.
 7. Tunggu status `Available`, salin **Endpoint**.
 
@@ -127,7 +127,7 @@ Rollback: ubah `IMAGE_TAG` di `.env` ke tag lama lalu `docker compose up -d`.
 Urutan penting karena ada dependensi antar resource.
 
 1. **RDS > Databases > `inventory-db` > Actions > Delete**: hilangkan centang *Create final snapshot*, centang acknowledgement, ketik `delete me`. Tunggu sampai hilang.
-2. **RDS > Subnet groups**: hapus `inventory-db-subnets`.
+2. DB subnet group bawaan lab **tidak** dihapus karena milik environment Learner Lab.
 3. **ECR**: hapus repository `inventory-api` dan `stock-audit-service` (image ikut terhapus).
 4. **Cloud9 > Environments**: hapus `InventoryHostEC2`. EC2 instance ikut di-terminate.
 5. **EC2 > Security Groups**: hapus `rds-inventory-sg` (setelah RDS benar-benar terhapus).
@@ -139,7 +139,6 @@ Alternatif lewat CLI (Cloud9 dihapus paling akhir dari Console karena terminal a
 ```bash
 aws rds delete-db-instance --db-instance-identifier inventory-db --skip-final-snapshot --delete-automated-backups
 aws rds wait db-instance-deleted --db-instance-identifier inventory-db
-aws rds delete-db-subnet-group --db-subnet-group-name inventory-db-subnets
 aws ecr delete-repository --repository-name inventory-api --force
 aws ecr delete-repository --repository-name stock-audit-service --force
 aws ec2 delete-security-group --group-id <RDS_SG_ID>

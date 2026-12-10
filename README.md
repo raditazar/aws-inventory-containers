@@ -87,7 +87,7 @@ Tanpa `DATABASE_URL`, kedua service memakai SQLite lokal sehingga bisa dicoba ta
 
 ## 7. Deployment ke AWS (ringkas)
 Langkah lengkap dengan perintah siap salin ada di [deploy/DEPLOYMENT_PLAN.md](deploy/DEPLOYMENT_PLAN.md).
-1. Buat SG `rds-inventory-sg` (3306 dari SG EC2), DB subnet group private, lalu RDS MySQL `inventory-db` dengan Public access = No.
+1. Buat SG `rds-inventory-sg` (3306 dari SG EC2), pakai DB subnet group private bawaan lab, lalu RDS MySQL `inventory-db` dengan Public access = No.
 2. Buat repository ECR `stock-audit-service`.
 3. Di Cloud9: `git pull`, login ECR, build dan push kedua image (`v2` dan `latest`).
 4. Isi `deploy/.env` dari `.env.example` (`chmod 600`), lalu `docker compose up -d`.
@@ -98,7 +98,7 @@ Ringkasan hasil di [docs/testing.md](docs/testing.md): uji fungsional semua endp
 
 ## 9. Cleanup
 Setelah bukti dan video selesai, urutan penghapusan:
-1. Hapus RDS `inventory-db` tanpa final snapshot, lalu DB subnet group.
+1. Hapus RDS `inventory-db` tanpa final snapshot (DB subnet group bawaan lab dibiarkan).
 2. Hapus repository ECR `inventory-api` dan `stock-audit-service`.
 3. Hapus environment Cloud9 `InventoryHostEC2` (EC2 ikut ter-terminate).
 4. Hapus SG `rds-inventory-sg`.
